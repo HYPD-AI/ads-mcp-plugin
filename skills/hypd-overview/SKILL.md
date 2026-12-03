@@ -4,7 +4,7 @@ description: What the HYPD plugin can do — platforms, analyses and slash comma
 
 # What HYPD can do
 
-HYPD analyzes the user's real advertising data, read-only: it never changes campaigns, budgets or ads.
+HYPD analyzes the user's real advertising data. It changes nothing on its own: any change is a Change Draft the user approves, on accounts where Actions are turned on.
 
 **Platforms:** Google Ads · Meta (Facebook) Ads + Ad Library · Google Analytics (GA4) · Merchant Center — plus keyword research, competitor/SERP/Shopping research, and landing-page checks.
 
