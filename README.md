@@ -4,7 +4,7 @@
 
 Analyze your paid marketing in plain language, inside Claude. HYPD connects your **Google Ads**, **Meta (Facebook) Ads**, **Google Analytics (GA4)** and **Merchant Center** accounts, then answers questions about them using your real account data.
 
-**Read-only.** HYPD reports on your accounts and never changes your campaigns, budgets or ads.
+HYPD changes nothing on its own: any change is a draft you approve, and only on accounts where Actions are turned on in the HYPD app.
 
 Works in **Claude Code** (terminal, desktop, IDE) and **Claude Cowork**. Step-by-step guide with screenshots: [docs.hypd.ai/guides/claude-code-plugin](https://docs.hypd.ai/guides/claude-code-plugin).
 
@@ -64,7 +64,7 @@ A HYPD account. Sign up at [app.hypd.ai](https://app.hypd.ai) and connect at lea
 
 - **No hooks.** This plugin registers no lifecycle hooks and observes nothing outside explicit tool calls.
 - **One destination.** The plugin itself sends nothing anywhere: the only network destination is HYPD's own API (`mcp.hypd.ai`), reached through the MCP connection you authorize.
-- **Read-only.** No tool creates, edits, pauses or deletes anything in any connected platform.
+- **Changes are drafts.** HYPD proposes changes as Change Drafts that you approve, and only on accounts where an owner turned on Actions in the HYPD app.
 
 ## Links
 
