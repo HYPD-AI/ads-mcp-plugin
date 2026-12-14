@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.HYPD-AI/ads",
   "title": "HYPD AI - Paid Ads & Analytics",
-  "description": "Google Ads, Meta (Facebook) Ads, GA4 and Merchant Center analysis in plain language. Read-only.",
-  "version": "1.2.9",
+  "description": "Google Ads, Meta (Facebook) Ads, GA4 and Merchant Center analysis in plain language.",
+  "version": "1.2.10",
   "websiteUrl": "https://www.hypd.ai",
   "repository": {
     "url": "https://github.com/HYPD-AI/ads-mcp-plugin",
