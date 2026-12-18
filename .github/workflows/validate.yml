@@ -9,18 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: JSON syntax
         run: |
           for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json; do
             jq empty "$f" && echo "OK $f"
           done
-      # No step here fetches and runs a tool. This folder is the plugin the directory scans,
-      # and its policy check reads such a step as download-and-execute.
-      # Run `claude plugin validate . --strict` locally before a release.
-      - name: Icon exists at the path plugin.json names
+      - name: No image or font files
         run: |
-          ICON=$(jq -r .icon .claude-plugin/plugin.json)
-          [ "$ICON" = "./.claude-plugin/icon.png" ] && [ -f "$ICON" ] || { echo "::error::icon must be ./.claude-plugin/icon.png and exist"; exit 1; }
+          FOUND=$(git ls-files | grep -Ei '\.(png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf)$' || true)
+          [ -z "$FOUND" ] || { echo "::error::The directory refuses an update whose images differ from the live version. Found: $FOUND"; exit 1; }
       - name: plugin.json and marketplace.json versions match
         run: |
           PJ=$(jq -r .version .claude-plugin/plugin.json)
@@ -30,7 +29,6 @@ jobs:
       - name: Version bumped vs main (PRs only)
         if: github.event_name == 'pull_request'
         run: |
-          git fetch origin main --depth 1
           BASE=$(git show origin/main:.claude-plugin/plugin.json | jq -r .version)
           HEAD=$(jq -r .version .claude-plugin/plugin.json)
           echo "main=$BASE head=$HEAD"
