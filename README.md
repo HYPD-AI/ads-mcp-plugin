@@ -1,76 +1,44 @@
-![HYPD — Manage paid media safely with AI](assets/banner.png)
-
 # HYPD AI - Paid Ads & Analytics
 
-Analyze your paid marketing in plain language, inside Claude. HYPD connects your **Google Ads**, **Meta (Facebook) Ads**, **Google Analytics (GA4)** and **Merchant Center** accounts, then answers questions about them using your real account data.
+Analyze your paid marketing in plain language with Claude. HYPD connects your **Google Ads**, **Meta (Facebook) Ads**, **Google Analytics (GA4)** and **Merchant Center** accounts, then answers questions about them from your real account data.
 
-Works in **Claude Code** (terminal, desktop, IDE) and **Claude Cowork**. Step-by-step guide with screenshots: [docs.hypd.ai/guides/claude-code-plugin](https://docs.hypd.ai/guides/claude-code-plugin).
+Works in Claude Code, the Claude desktop app and Claude Cowork.
 
-## Install
+## What it does
 
-### Claude Code (terminal)
+- **Google Ads**: campaign performance, spend, ROAS and CPA, account overviews, custom queries across any date range.
+- **Meta (Facebook) Ads**: campaign, ad set and ad performance, creative details, audience insights, catalogs, lead forms.
+- **Meta Ad Library**: competitors' live and past ads across Facebook and Instagram.
+- **Google Analytics (GA4)**: ecommerce and campaign performance, landing pages, funnels, conversion paths, attribution comparison.
+- **Merchant Center**: feed diagnostics, disapproved products, product performance, price competitiveness, competitive visibility.
+- **Research**: keyword ideas and search volume, competitor ads from Google's Ads Transparency Center, live results pages and Shopping data.
+- **Landing pages**: quality audits, performance scores, resource breakdowns, screenshots.
+- **Prompt templates and marketing skills**, so answers follow a method and not only the numbers.
 
-```
-/plugin marketplace add HYPD-AI/ads-mcp-plugin
-/plugin install hypd-ai-ads@hypd-ai
-/reload-plugins
-```
+## Use it
 
-Then authorize: `/mcp` → **hypd** → **Authenticate** (or run `claude mcp login 'plugin:hypd-ai-ads:hypd'` from a normal terminal). A terminal install also covers the desktop app's Code tab.
+Add it from **Plugins** in Claude. In Claude Code, add this repository as a plugin marketplace and pick **HYPD AI - Paid Ads & Analytics**.
 
-### Desktop app & Claude Cowork
+1. Create a HYPD account in the HYPD app and connect at least one source on its Sources page.
+2. Connect the **HYPD AI Ads** connector from the plugin's **Connectors** tab, or approve the **hypd** server in Claude Code, and sign in with your HYPD account.
+3. Ask, for example:
+   - "Audit my account and tell me where budget is being wasted."
+   - "How are my Meta ads performing, and which creatives are fatiguing?"
+   - "Compare attribution between Google Analytics and Google Ads."
+   - "Show the ads a competitor is running on Facebook and Instagram."
 
-Settings → **Customize** → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → enter `HYPD-AI/ads-mcp-plugin` → **Sync**. Then install **HYPD AI - Paid Ads & Analytics** from the **Personal** tab and connect the **HYPD AI Ads** connector on the plugin's page.
+The plugin's listing links the step-by-step guide.
 
-A terminal install does not carry over to Cowork — use this path there.
+## Changes
 
-### Zip upload (no marketplace)
+Every account starts read-only. Its owner can turn changes on per account in the HYPD app, on the platforms where HYPD supports them. A change then goes through a draft: Claude drafts it, you approve it in chat, and only then does HYPD apply it.
 
-Download [`hypd-ai-ads.zip`](https://github.com/HYPD-AI/ads-mcp-plugin/releases/latest/download/hypd-ai-ads.zip), then **Add** → **Upload plugin** in the desktop app. Or load it for a single session:
+## Data
 
-```
-claude --plugin-dir ./hypd-ai-ads.zip
-```
+The plugin has no hooks, scripts or commands. Its skills are instructions only. Your data is read and written through HYPD's MCP server, using the access you grant when you connect. The plugin's listing links HYPD's privacy policy.
 
-Uploaded copies don't update automatically — prefer the marketplace installs above.
-
-## What you can do
-
-- **Google Ads** — campaign performance, spend, ROAS and CPA, account overviews, custom queries across any date range
-- **Meta (Facebook) Ads** — campaign, ad set and ad performance, creative details, audience insights, catalogs, lead forms
-- **Meta Ad Library** — search competitors' live and past ads across Facebook and Instagram
-- **Google Analytics (GA4)** — ecommerce and campaign performance, landing pages, funnels, conversion paths, attribution comparison
-- **Merchant Center** — feed diagnostics, disapproved products, product performance, price competitiveness, competitive visibility
-- **Research** — keyword ideas and search volume, competitor ads via Google Ads Transparency, live SERP and Shopping data
-- **Landing pages** — instant quality audits, performance scores, resource breakdowns, screenshots
-- **Prompt templates, marketing skills and saved business context**, so every answer reflects your accounts, brand and goals
-
-Try:
-
-```
-Audit my account and tell me where budget is being wasted.
-How are my Meta ads performing, and which creatives are fatiguing?
-Compare attribution between Google Analytics and Google Ads.
-Show the ads a competitor is running on Facebook and Instagram.
-```
-
-## Requirements
-
-A HYPD account. Sign up at [app.hypd.ai](https://app.hypd.ai) and connect at least one ad account on the **Sources** page. Authentication happens over OAuth the first time you use the plugin.
-
-## Data and privacy
-
-- **No hooks.** This plugin registers no lifecycle hooks and observes nothing outside explicit tool calls.
-- **One destination.** The plugin itself sends nothing anywhere: the only network destination is HYPD's own API (`mcp.hypd.ai`), reached through the MCP connection you authorize.
-
-## Links
-
-**Product** — [Dashboard](https://app.hypd.ai) · [Google Ads MCP](https://www.hypd.ai/google-ads-mcp) · [Meta Ads MCP](https://www.hypd.ai/meta-ads-mcp) · [Documentation](https://docs.hypd.ai) · [Support](mailto:contact@hypd.ai)
-
-**Social** — [LinkedIn](https://www.linkedin.com/company/wearehypd) · [X](https://x.com/hypdai) · [Facebook](https://www.facebook.com/profile.php?id=61591141040053) · [YouTube](https://www.youtube.com/channel/UCGIuRID64FBM2fSJ0DwOyCg)
-
-**Company** — [Website](https://www.hypd.ai) · [Privacy Policy](https://www.hypd.ai/privacy) · [Terms](https://www.hypd.ai/terms)
+HYPD AI is an independent product and is not affiliated with or endorsed by Google or Meta. Google Ads, Google Analytics and Merchant Center are trademarks of Google LLC. Meta, Facebook and Instagram are trademarks of Meta Platforms, Inc.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+MIT. See the LICENSE file.

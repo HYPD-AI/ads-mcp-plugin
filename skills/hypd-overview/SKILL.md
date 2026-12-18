@@ -1,4 +1,5 @@
 ---
+name: hypd-overview
 description: What the HYPD plugin can do — platforms and analyses. Use when the user asks what HYPD is or what it can do.
 ---
 
