@@ -14,9 +14,6 @@ jobs:
           for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json; do
             jq empty "$f" && echo "OK $f"
           done
-      # No step here fetches and runs a tool. This folder is the plugin the directory scans,
-      # and its policy check reads such a step as download-and-execute.
-      # Run `claude plugin validate . --strict` locally before a release.
       - name: Icon exists at the path plugin.json names
         run: |
           ICON=$(jq -r .icon .claude-plugin/plugin.json)

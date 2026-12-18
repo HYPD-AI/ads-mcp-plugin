@@ -5,7 +5,7 @@ description: Connect HYPD and your ad accounts. Use when HYPD is not connected y
 
 # Getting started with HYPD
 
-A new user has three steps. `hypd_show_getting_started` shows them once the connector is connected.
+A new user needs three things. Once the connector is connected, `hypd_show_getting_started` shows the steps that are still open.
 
 1. **A HYPD account.** The user creates one in the HYPD app. No card is needed to start.
 2. **At least one source.** On the Sources page of the HYPD app the user connects Google Ads, Meta, Google Analytics or Merchant Center.
