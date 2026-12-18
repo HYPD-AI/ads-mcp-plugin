@@ -1,4 +1,5 @@
 ---
+name: hypd-tools
 description: How HYPD's tools work and the invariants to respect when calling them. Load before the first HYPD tool call in a session.
 ---
 
