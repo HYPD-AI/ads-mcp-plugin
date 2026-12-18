@@ -15,7 +15,6 @@
   "termsOfServiceUrl": "https://www.hypd.ai/terms",
   "repository": "https://github.com/HYPD-AI/hypd-claude-plugin",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "google ads",
     "meta ads",
