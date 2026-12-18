@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: JSON syntax
         run: |
           for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json; do
@@ -27,7 +29,6 @@ jobs:
       - name: Version bumped vs main (PRs only)
         if: github.event_name == 'pull_request'
         run: |
-          git fetch origin main --depth 1
           BASE=$(git show origin/main:.claude-plugin/plugin.json | jq -r .version)
           HEAD=$(jq -r .version .claude-plugin/plugin.json)
           echo "main=$BASE head=$HEAD"

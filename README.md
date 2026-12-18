@@ -13,7 +13,6 @@ Works in Claude Code, the Claude desktop app and Claude Cowork.
 - **Merchant Center**: feed diagnostics, disapproved products, product performance, price competitiveness, competitive visibility.
 - **Research**: keyword ideas and search volume, competitor ads from Google's Ads Transparency Center, live results pages and Shopping data.
 - **Landing pages**: quality audits, performance scores, resource breakdowns, screenshots.
-- **Prompt templates and marketing skills**, so answers follow a method and not only the numbers.
 
 ## Use it
 
@@ -24,7 +23,7 @@ Add it from **Plugins** in Claude. In Claude Code, add this repository as a plug
 3. Ask, for example:
    - "Audit my account and tell me where budget is being wasted."
    - "How are my Meta ads performing, and which creatives are fatiguing?"
-   - "Compare attribution between Google Analytics and Google Ads."
+   - "Which landing pages get paid traffic that does not convert?"
    - "Show the ads a competitor is running on Facebook and Instagram."
 
 The plugin's listing links the step-by-step guide.
